@@ -1,10 +1,14 @@
 import streamlit as st
+import os
+from dotenv import load_dotenv
 from supabase import create_client, Client
 
-# --- 1. SETUP SUPABASE CONNECTION ---
-# Replace these with the keys from your Supabase dashboard
-SUPABASE_URL = "https://ieolocirdgrwupzlcfgc.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imllb2xvY2lyZGdyd3VwemxjZmdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0OTIyMTMsImV4cCI6MjA5NjA2ODIxM30.POvVtfdRPdOBrr724dKBrdNypfuZPhRvbVO6ZD6T6sI"
+# Load the hidden variables from your .env file
+load_dotenv()
+
+# Grab the keys securely from the environment
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
 # Initialize the client
 @st.cache_resource
